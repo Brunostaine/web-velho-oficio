@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import heroImage from "../_assets/hero-barbeiro.jpg";
+import { RevealTitle } from "./reveal-title";
 
 export function Hero() {
   return (
@@ -13,9 +14,10 @@ export function Hero() {
     >
       <div>
         <p className="text-sm tracking-[0.2em] text-primary uppercase">Barbearia · Corte e barba</p>
-        <h1 className="mt-4 font-heading text-5xl leading-[1.05] text-balance md:text-6xl">
-          Tradição na navalha, hora marcada.
-        </h1>
+        <RevealTitle
+          text="Tradição na navalha, hora marcada."
+          className="mt-4 font-heading text-5xl leading-[1.05] text-balance md:text-6xl"
+        />
         <p className="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">
           Corte e barba feitos com calma e técnica atual. Escolha o horário pelo celular, sem ligar
           e sem esperar resposta.

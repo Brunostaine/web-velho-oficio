@@ -1,5 +1,6 @@
 import { Header } from "./_components/header";
 import { Hero } from "./_components/hero";
+import { Services } from "./_components/services";
 
 export default function HomePage() {
   return (
@@ -7,6 +8,7 @@ export default function HomePage() {
       <Header />
       <main className="flex-1">
         <Hero />
+        <Services />
       </main>
     </>
   );

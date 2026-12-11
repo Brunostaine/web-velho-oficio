@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import heroImage from "../_assets/hero-barbeiro.jpg";
+import { Magnetic } from "./magnetic";
 import { RevealTitle } from "./reveal-title";
 
 export function Hero() {
@@ -23,9 +24,11 @@ export function Hero() {
           e sem esperar resposta.
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <a href="#agendar" className={cn(buttonVariants(), "h-12 px-7 text-base")}>
-            Agendar horário
-          </a>
+          <Magnetic>
+            <a href="#agendar" className={cn(buttonVariants(), "h-12 flex-1 px-7 text-base")}>
+              Agendar horário
+            </a>
+          </Magnetic>
           <a
             href="#servicos"
             className={cn(buttonVariants({ variant: "outline" }), "h-12 px-7 text-base")}

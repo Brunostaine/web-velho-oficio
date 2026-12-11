@@ -79,4 +79,10 @@
   html {
     @apply font-sans;
   }
+  /* Foco visível para teclado em links e botões (WCAG 2.2). */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
 }

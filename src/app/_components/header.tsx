@@ -3,6 +3,8 @@ import { NAV_LINKS } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
+import { MobileMenu } from "./mobile-menu";
+
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
@@ -21,9 +23,12 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a href="#agendar" className={cn(buttonVariants(), "h-10 px-5")}>
-          Agendar
-        </a>
+        <div className="flex items-center gap-2">
+          <a href="#agendar" className={cn(buttonVariants(), "h-10 px-5")}>
+            Agendar
+          </a>
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );

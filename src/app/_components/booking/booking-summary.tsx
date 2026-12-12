@@ -79,7 +79,10 @@ export function BookingSummary({ booking, onRestart }: BookingSummaryProps) {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(buttonVariants(), "h-12 px-6 text-base")}
+          className={cn(
+            buttonVariants(),
+            "h-auto min-h-12 px-4 py-3 text-center text-base whitespace-normal",
+          )}
         >
           Pedir orçamento pelo WhatsApp
           <span className="sr-only"> (abre em uma nova aba)</span>

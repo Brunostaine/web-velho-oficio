@@ -27,7 +27,7 @@ export function StepBarber({ value, shouldFocus, onNext, onBack }: StepBarberPro
       onSubmit={() => onNext(selected)}
       onBack={() => onBack(selected)}
     >
-      <fieldset className="grid gap-3">
+      <fieldset className="grid min-w-0 gap-3">
         <legend className="sr-only">Barbeiro</legend>
         <OptionCard
           name="barber"

@@ -36,11 +36,13 @@ export function OptionCard({
       >
         <span className="size-2.5 scale-0 rounded-full bg-primary transition-transform duration-300 group-has-[:checked]:scale-100" />
       </span>
-      <span className="flex-1">
-        <span className="block text-lg">{title}</span>
-        <span className="block text-sm text-muted-foreground">{description}</span>
+      <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <span>
+          <span className="block text-lg">{title}</span>
+          <span className="block text-sm text-muted-foreground">{description}</span>
+        </span>
+        {aside && <span className="font-heading text-xl text-primary">{aside}</span>}
       </span>
-      {aside && <span className="font-heading text-xl text-primary">{aside}</span>}
     </label>
   );
 }

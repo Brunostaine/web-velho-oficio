@@ -62,7 +62,7 @@ export function StepFrame({
 
       <div className="mt-8">{children}</div>
 
-      <div className="mt-8 flex gap-3">
+      <div className="mt-8 flex flex-wrap gap-3">
         {onBack && (
           <button
             type="button"

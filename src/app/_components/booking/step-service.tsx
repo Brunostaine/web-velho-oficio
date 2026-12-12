@@ -24,7 +24,7 @@ export function StepService({ value, shouldFocus, onNext }: StepServiceProps) {
       shouldFocus={shouldFocus}
       onSubmit={() => onNext(selected)}
     >
-      <fieldset className="grid gap-3">
+      <fieldset className="grid min-w-0 gap-3">
         <legend className="sr-only">Serviço</legend>
         {SERVICES.map((service) => (
           <OptionCard

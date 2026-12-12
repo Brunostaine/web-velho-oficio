@@ -151,7 +151,7 @@ export function StepTime({
               <label
                 key={slot.time}
                 className={cn(
-                  "flex min-h-12 items-center justify-center rounded-lg border border-border px-2 text-base transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
+                  "flex min-h-12 items-center justify-center rounded-lg border border-input px-2 text-base transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
                   slot.isFree
                     ? "cursor-pointer hover:border-primary/60 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground"
                     : "cursor-not-allowed bg-muted/40 text-muted-foreground line-through",

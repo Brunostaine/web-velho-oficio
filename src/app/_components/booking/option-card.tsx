@@ -21,7 +21,7 @@ export function OptionCard({
   aside,
 }: OptionCardProps) {
   return (
-    <label className="group flex min-h-16 cursor-pointer items-center gap-4 rounded-lg border border-border px-4 py-4 transition-colors hover:border-primary/60 has-[:checked]:border-primary has-[:checked]:bg-secondary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring">
+    <label className="group flex min-h-16 cursor-pointer items-center gap-4 rounded-lg border border-input px-4 py-4 transition-colors hover:border-primary/60 has-[:checked]:border-primary has-[:checked]:bg-secondary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring">
       <input
         type="radio"
         name={name}

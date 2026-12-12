@@ -1,26 +1,15 @@
 import { buttonVariants } from "@/components/ui/button";
-import { BUSINESS_HOURS } from "@/config/business-hours";
 import { siteConfig } from "@/config/site";
-import { buildWhatsAppUrl } from "@/lib/booking/whatsapp";
+import { ADDRESS_LABEL, BUDGET_WHATSAPP_URL, HOURS_LABEL } from "@/lib/business-info";
 import { cn } from "@/lib/utils";
 
 import { Reveal } from "./reveal";
 
-const openHour = BUSINESS_HOURS.openMinutes / 60;
-const closeHour = BUSINESS_HOURS.closeMinutes / 60;
-
 const INFO = [
-  {
-    label: "Endereço",
-    value: `${siteConfig.address.street} · ${siteConfig.address.district}, ${siteConfig.address.city}`,
-  },
-  { label: "Horário", value: `Segunda a sábado, das ${openHour}h às ${closeHour}h` },
+  { label: "Endereço", value: ADDRESS_LABEL },
+  { label: "Horário", value: HOURS_LABEL },
   { label: "Domingo", value: "Fechado" },
 ];
-
-const WHATSAPP_URL = buildWhatsAppUrl(
-  "Olá! Vi o projeto Velho Ofício e gostaria de fazer um orçamento para a minha barbearia.",
-);
 
 export function Location() {
   return (
@@ -41,7 +30,7 @@ export function Location() {
               ))}
             </dl>
             <a
-              href={WHATSAPP_URL}
+              href={BUDGET_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(

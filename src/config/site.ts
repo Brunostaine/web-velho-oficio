@@ -8,7 +8,7 @@ export const siteConfig = {
   whatsappNumber: "5561999687967",
   // Endereço fictício (marca fictícia): não existe de verdade.
   address: {
-    street: "CLS 408, Bloco A, Loja 15",
+    street: "CLS 422, Bloco A, Loja 10",
     district: "Asa Sul",
     city: "Brasília – DF",
   },

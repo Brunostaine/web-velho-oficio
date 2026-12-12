@@ -29,9 +29,6 @@ export function Gallery() {
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-sm text-muted-foreground">
-        Fotos: {GALLERY_PHOTOS.map((photo) => `${photo.credit} (${photo.source})`).join(", ")}.
-      </p>
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import { Barbers } from "./_components/barbers";
+import { Gallery } from "./_components/gallery";
 import { Header } from "./_components/header";
 import { Hero } from "./_components/hero";
 import { Ritual } from "./_components/ritual";
@@ -19,6 +20,7 @@ export default function HomePage() {
         <Services />
         <Ritual />
         <Barbers />
+        <Gallery />
       </main>
     </>
   );

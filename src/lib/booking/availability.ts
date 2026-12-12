@@ -39,7 +39,7 @@ export function isBarberFree(
   );
 }
 
-interface SlotQuery {
+export interface SlotQuery {
   date: string;
   durationInMinutes: number;
   /** id do barbeiro, ou "any" para "sem preferência" */
@@ -62,14 +62,19 @@ export function pickBarber(query: SlotQuery, startTime: string): string | null {
   );
 }
 
-/** Horários de início livres no dia, em blocos de 30 min, sem ultrapassar o fechamento. */
-export function getAvailableSlots(query: SlotQuery): string[] {
+export interface DaySlot {
+  time: string;
+  isFree: boolean;
+}
+
+/** Todos os horários do dia, livres e ocupados, em blocos de 30 min, sem ultrapassar o fechamento. */
+export function getDaySlots(query: SlotQuery): DaySlot[] {
   if (!isOpenDay(query.date)) return [];
 
   const { openMinutes, closeMinutes, slotMinutes } = BUSINESS_HOURS;
   const isToday = query.date === toDateKey(query.now);
   const nowMinutes = query.now.getHours() * 60 + query.now.getMinutes();
-  const slots: string[] = [];
+  const slots: DaySlot[] = [];
 
   for (
     let start = openMinutes;
@@ -77,9 +82,16 @@ export function getAvailableSlots(query: SlotQuery): string[] {
     start += slotMinutes
   ) {
     if (isToday && start <= nowMinutes) continue;
-    const startTime = minutesToTime(start);
-    if (pickBarber(query, startTime) !== null) slots.push(startTime);
+    const time = minutesToTime(start);
+    slots.push({ time, isFree: pickBarber(query, time) !== null });
   }
 
   return slots;
+}
+
+/** Só os horários de início livres. */
+export function getAvailableSlots(query: SlotQuery): string[] {
+  return getDaySlots(query)
+    .filter((slot) => slot.isFree)
+    .map((slot) => slot.time);
 }

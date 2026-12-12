@@ -13,7 +13,9 @@ interface StepFrameProps {
   step: number;
   title: string;
   /** Se faltar, o passo não mostra o botão Continuar. */
-  onSubmit?: () => void;
+  onSubmit?: () => void | Promise<void>;
+  submitLabel?: string;
+  isSubmitDisabled?: boolean;
   onBack?: () => void;
   /** Leva o foco ao título quando o passo muda, para teclado e leitor de tela acompanharem. */
   shouldFocus: boolean;
@@ -24,6 +26,8 @@ export function StepFrame({
   step,
   title,
   onSubmit,
+  submitLabel = "Continuar",
+  isSubmitDisabled = false,
   onBack,
   shouldFocus,
   children,
@@ -69,8 +73,12 @@ export function StepFrame({
           </button>
         )}
         {onSubmit && (
-          <button type="submit" className={cn(buttonVariants(), "h-12 flex-1 px-6 text-base")}>
-            Continuar
+          <button
+            type="submit"
+            disabled={isSubmitDisabled}
+            className={cn(buttonVariants(), "h-12 flex-1 px-6 text-base")}
+          >
+            {submitLabel}
           </button>
         )}
       </div>

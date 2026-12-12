@@ -58,3 +58,13 @@ export function formatMonthYear(dateKey: string): string {
   const month = MONTHS[date.getMonth()];
   return `${month.charAt(0).toUpperCase()}${month.slice(1)} de ${date.getFullYear()}`;
 }
+
+const WEEKDAY_LABELS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+
+/** "2026-12-14" -> "Segunda, 14/12" */
+export function formatDateLabel(dateKey: string): string {
+  const date = fromDateKey(dateKey);
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  return `${WEEKDAY_LABELS[date.getDay()]}, ${day}/${month}`;
+}

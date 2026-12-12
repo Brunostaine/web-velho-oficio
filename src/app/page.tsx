@@ -1,4 +1,5 @@
 import { Barbers } from "./_components/barbers";
+import { BookingSection } from "./_components/booking/booking-section";
 import { Gallery } from "./_components/gallery";
 import { Header } from "./_components/header";
 import { Hero } from "./_components/hero";
@@ -23,6 +24,7 @@ export default function HomePage() {
         <Barbers />
         <Gallery />
         <Testimonials />
+        <BookingSection />
       </main>
     </>
   );

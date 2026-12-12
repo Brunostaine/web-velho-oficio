@@ -3,6 +3,7 @@ import { BookingSection } from "./_components/booking/booking-section";
 import { Gallery } from "./_components/gallery";
 import { Header } from "./_components/header";
 import { Hero } from "./_components/hero";
+import { Location } from "./_components/location";
 import { Ritual } from "./_components/ritual";
 import { Services } from "./_components/services";
 import { Testimonials } from "./_components/testimonials";
@@ -25,6 +26,7 @@ export default function HomePage() {
         <Gallery />
         <Testimonials />
         <BookingSection />
+        <Location />
       </main>
     </>
   );

@@ -4,6 +4,7 @@ import { Header } from "./_components/header";
 import { Hero } from "./_components/hero";
 import { Ritual } from "./_components/ritual";
 import { Services } from "./_components/services";
+import { Testimonials } from "./_components/testimonials";
 
 export default function HomePage() {
   return (
@@ -21,6 +22,7 @@ export default function HomePage() {
         <Ritual />
         <Barbers />
         <Gallery />
+        <Testimonials />
       </main>
     </>
   );
